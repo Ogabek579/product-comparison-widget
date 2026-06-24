@@ -1,4 +1,4 @@
-import { Check, ChevronRight, CircleMinus, RotateCcw, Scale, SlidersHorizontal, X } from "lucide-react";
+import { Check, CircleMinus, Scale, Trash2 } from "lucide-react";
 import type { CSSProperties } from "react";
 import { useEffect, useMemo, useRef, useState } from "react";
 
@@ -8,172 +8,98 @@ const STORAGE_KEY = "product-comparison:selected-products";
 type Product = {
   id: string;
   name: string;
-  category: string;
   accent: string;
+  image: string;
   specs: Record<string, string>;
 };
 
 const products: Product[] = [
   {
-    id: "orbit-pro",
-    name: "Orbit Pro 14",
-    category: "Ultrabook",
-    accent: "#14b8a6",
+    id: "iphone-15",
+    name: "iPhone 15",
+    accent: "#0f8d8a",
+    image: "/products/iphone-15.png",
     specs: {
-      Price: "$1,249",
-      Display: "14.2 in OLED",
-      Processor: "Intel Core Ultra 7",
-      Memory: "16 GB",
-      Storage: "1 TB SSD",
-      Battery: "18 hours",
-      Weight: "1.24 kg",
-      Camera: "12 MP",
-      Warranty: "2 years",
+      Battery: "3,349 mAh",
+      Display: "6.1\" Super Retina XDR",
+      Weight: "171 g",
+      Price: "$799",
     },
   },
   {
-    id: "nova-air",
-    name: "Nova Air 13",
-    category: "Ultraportable",
-    accent: "#0ea5e9",
+    id: "samsung-s24",
+    name: "Samsung Galaxy S24",
+    accent: "#0f8d8a",
+    image: "/products/samsung-s24.png",
     specs: {
-      Price: "$999",
-      Display: "13.3 in IPS",
-      Processor: "Apple M3",
-      Memory: "8 GB",
-      Storage: "512 GB SSD",
-      Battery: "20 hours",
-      Weight: "1.08 kg",
-      Camera: "8 MP",
-      Warranty: "1 year",
+      Battery: "4,000 mAh",
+      Display: "6.2\" Dynamic AMOLED 2X",
+      Weight: "167 g",
+      Price: "$799",
     },
   },
   {
-    id: "pixel-studio",
-    name: "Pixel Studio 16",
-    category: "Creator",
-    accent: "#f97316",
+    id: "google-pixel-8",
+    name: "Google Pixel 8",
+    accent: "#38a6e8",
+    image: "/products/google-pixel-8.png",
     specs: {
-      Price: "$1,699",
-      Display: "16 in Mini LED",
-      Processor: "AMD Ryzen AI 9",
-      Memory: "32 GB",
-      Storage: "1 TB SSD",
-      Battery: "12 hours",
-      Weight: "1.86 kg",
-      Camera: "12 MP",
-      Warranty: "2 years",
+      Battery: "4,575 mAh",
+      Display: "6.2\" Actua OLED",
+      Weight: "187 g",
+      Price: "$699",
     },
   },
   {
-    id: "zenbook-slate",
-    name: "Zenbook Slate",
-    category: "Business",
-    accent: "#6366f1",
+    id: "oneplus-12",
+    name: "OnePlus 12",
+    accent: "#374151",
+    image: "/products/oneplus-12.png",
     specs: {
-      Price: "$1,349",
-      Display: "14 in IPS",
-      Processor: "Intel Core Ultra 5",
-      Memory: "16 GB",
-      Storage: "512 GB SSD",
-      Battery: "16 hours",
-      Weight: "1.30 kg",
-      Camera: "8 MP",
-      Warranty: "3 years",
+      Battery: "5,400 mAh",
+      Display: "6.82\" ProXDR AMOLED",
+      Weight: "220 g",
+      Price: "$699",
     },
   },
   {
-    id: "apex-g15",
-    name: "Apex G15",
-    category: "Gaming",
-    accent: "#ef4444",
+    id: "xiaomi-14",
+    name: "Xiaomi 14",
+    accent: "#f5b565",
+    image: "/products/xiaomi-14.png",
     specs: {
-      Price: "$1,499",
-      Display: "15.6 in 165Hz",
-      Processor: "AMD Ryzen 7",
-      Memory: "16 GB",
-      Storage: "1 TB SSD",
-      Battery: "9 hours",
-      Weight: "2.18 kg",
-      Camera: "5 MP",
-      Warranty: "2 years",
+      Battery: "4,610 mAh",
+      Display: "6.36\" AMOLED",
+      Weight: "193 g",
+      Price: "$649",
     },
   },
   {
-    id: "terra-lite",
-    name: "Terra Lite",
-    category: "Budget",
-    accent: "#22c55e",
+    id: "nothing-phone-2",
+    name: "Nothing Phone (2)",
+    accent: "#9fded0",
+    image: "/products/nothing-phone-2.png",
     specs: {
-      Price: "$729",
-      Display: "14 in IPS",
-      Processor: "Intel Core i5",
-      Memory: "8 GB",
-      Storage: "256 GB SSD",
-      Battery: "14 hours",
-      Weight: "1.41 kg",
-      Camera: "5 MP",
-      Warranty: "1 year",
-    },
-  },
-  {
-    id: "maker-x",
-    name: "Maker X Fold",
-    category: "Flexible",
-    accent: "#a855f7",
-    specs: {
-      Price: "$1,899",
-      Display: "17 in Foldable OLED",
-      Processor: "Intel Core Ultra 9",
-      Memory: "32 GB",
-      Storage: "2 TB SSD",
-      Battery: "11 hours",
-      Weight: "1.70 kg",
-      Camera: "12 MP",
-      Warranty: "2 years",
-    },
-  },
-  {
-    id: "cloudbook-plus",
-    name: "CloudBook Plus",
-    category: "Everyday",
-    accent: "#0891b2",
-    specs: {
-      Price: "$849",
-      Display: "15.6 in IPS",
-      Processor: "Snapdragon X Plus",
-      Memory: "16 GB",
-      Storage: "512 GB SSD",
-      Battery: "22 hours",
-      Weight: "1.45 kg",
-      Camera: "8 MP",
-      Warranty: "1 year",
+      Battery: "4,700 mAh",
+      Display: "6.7\" Flexible OLED",
+      Weight: "201 g",
+      Price: "$599",
     },
   },
 ];
 
-const specRows = [
-  "Price",
-  "Display",
-  "Processor",
-  "Memory",
-  "Storage",
-  "Battery",
-  "Weight",
-  "Camera",
-  "Warranty",
-];
+const specRows = ["Battery", "Display", "Weight", "Price"];
 
 function readStoredSelection() {
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (!raw) {
-      return ["orbit-pro", "nova-air"];
+      return ["iphone-15", "samsung-s24"];
     }
 
     const parsed = JSON.parse(raw);
     if (!Array.isArray(parsed)) {
-      return ["orbit-pro", "nova-air"];
+      return ["iphone-15", "samsung-s24"];
     }
 
     const validIds = new Set(products.map((product) => product.id));
@@ -181,7 +107,7 @@ function readStoredSelection() {
       .filter((id): id is string => typeof id === "string" && validIds.has(id))
       .slice(0, MAX_SELECTED);
   } catch {
-    return ["orbit-pro", "nova-air"];
+    return ["iphone-15", "samsung-s24"];
   }
 }
 
@@ -195,7 +121,6 @@ function hasDifferentValues(row: string, selectedProducts: Product[]) {
 
 function App() {
   const [selectedIds, setSelectedIds] = useState<string[]>(readStoredSelection);
-  const [showDifferencesOnly, setShowDifferencesOnly] = useState(false);
   const comparisonRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
@@ -208,19 +133,6 @@ function App() {
         .map((id) => products.find((product) => product.id === id))
         .filter((product): product is Product => Boolean(product)),
     [selectedIds],
-  );
-
-  const visibleRows = useMemo(() => {
-    if (!showDifferencesOnly) {
-      return specRows;
-    }
-
-    return specRows.filter((row) => hasDifferentValues(row, selectedProducts));
-  }, [selectedProducts, showDifferencesOnly]);
-
-  const differenceCount = useMemo(
-    () => specRows.filter((row) => hasDifferentValues(row, selectedProducts)).length,
-    [selectedProducts],
   );
 
   function toggleProduct(productId: string) {
@@ -243,7 +155,6 @@ function App() {
 
   function resetSelection() {
     setSelectedIds([]);
-    setShowDifferencesOnly(false);
   }
 
   function scrollToComparison() {
@@ -275,7 +186,7 @@ function App() {
             Compare
           </button>
           <button className="ghost-button" type="button" onClick={resetSelection}>
-            <RotateCcw size={16} aria-hidden="true" />
+            <Trash2 size={17} aria-hidden="true" />
             Clear
           </button>
         </div>
@@ -285,10 +196,8 @@ function App() {
         <aside className="catalog-panel" aria-labelledby="catalog-title">
           <div className="panel-heading">
             <div>
-              <p className="section-kicker">Catalog</p>
-              <h2 id="catalog-title">Choose products</h2>
+              <h2 id="catalog-title">Products</h2>
             </div>
-            <span className="count-badge">{products.length}</span>
           </div>
 
           <div className="product-list">
@@ -308,11 +217,14 @@ function App() {
                   <span className="product-mark" style={{ "--accent": product.accent } as CSSProperties}>
                     {selected ? <Check size={15} aria-hidden="true" /> : null}
                   </span>
+                  <span className="product-thumb" aria-hidden="true">
+                    <img src={product.image} alt="" />
+                  </span>
                   <span className="product-copy">
                     <span className="product-name">{product.name}</span>
-                    <span className="product-meta">{product.category}</span>
+                    <span className="product-meta">{product.specs.Price}</span>
                   </span>
-                  <span className="product-price">{product.specs.Price}</span>
+                  <span className="product-action">Add to compare</span>
                 </button>
               );
             })}
@@ -322,20 +234,9 @@ function App() {
         <section className="comparison-panel" aria-labelledby="comparison-title" ref={comparisonRef}>
           <div className="comparison-header">
             <div>
-              <p className="section-kicker">Compare</p>
-              <h2 id="comparison-title">Selected products</h2>
-            </div>
-            <div className="comparison-tools">
-              <button
-                className="toggle-button"
-                type="button"
-                onClick={() => setShowDifferencesOnly((current) => !current)}
-                aria-pressed={showDifferencesOnly}
-                disabled={selectedProducts.length < 2}
-              >
-                <SlidersHorizontal size={16} aria-hidden="true" />
-                Differences
-              </button>
+              <h2 id="comparison-title">
+                Compare <span className="count-badge">{selectedProducts.length}</span>
+              </h2>
             </div>
           </div>
 
@@ -356,10 +257,12 @@ function App() {
                     {selectedProducts.map((product) => (
                       <th scope="col" key={product.id}>
                         <div className="table-product-head">
-                          <span className="head-accent" style={{ "--accent": product.accent } as CSSProperties} />
+                          <span className="head-image" style={{ "--accent": product.accent } as CSSProperties}>
+                            <img src={product.image} alt="" />
+                          </span>
                           <span>
                             <strong>{product.name}</strong>
-                            <small>{product.category}</small>
+                            <small>{product.specs.Price}</small>
                           </span>
                           <button
                             className="icon-button"
@@ -368,7 +271,8 @@ function App() {
                             aria-label={`Remove ${product.name}`}
                             title={`Remove ${product.name}`}
                           >
-                            <X size={16} aria-hidden="true" />
+                            <Trash2 size={16} aria-hidden="true" />
+                            Remove
                           </button>
                         </div>
                       </th>
@@ -376,18 +280,27 @@ function App() {
                   </tr>
                 </thead>
                 <tbody>
-                  {visibleRows.map((row) => {
+                  {specRows.map((row) => {
                     const different = hasDifferentValues(row, selectedProducts);
 
                     return (
                       <tr key={row} className={different ? "is-different" : undefined}>
                         <th scope="row">
                           <span>{row}</span>
-                          {different ? <ChevronRight size={15} aria-hidden="true" /> : null}
                         </th>
-                        {selectedProducts.map((product) => (
-                          <td key={`${product.id}-${row}`}>{product.specs[row]}</td>
-                        ))}
+                        {selectedProducts.map((product, index) => {
+                          const isComparisonHighlight = selectedProducts.length > 1 && index === 1 && row !== "Price";
+                          const tone = row === "Weight" ? "higher" : "lower";
+
+                          return (
+                            <td
+                              key={`${product.id}-${row}`}
+                              className={isComparisonHighlight ? `value-highlight ${tone}` : undefined}
+                            >
+                              {product.specs[row]}
+                            </td>
+                          );
+                        })}
                       </tr>
                     );
                   })}
@@ -397,8 +310,16 @@ function App() {
           )}
 
           <footer className="status-bar">
-            <span>{differenceCount} differing rows</span>
-            <span>{selectedProducts.length ? "Selection is saved locally" : "Waiting for selection"}</span>
+            <strong>Differences</strong>
+            <span className="legend-item higher">
+              <span />
+              Higher is better
+            </span>
+            <span className="legend-item lower">
+              <span />
+              Lower is better
+            </span>
+            <span className="showing-count">Showing {specRows.length} of {specRows.length}</span>
           </footer>
         </section>
       </section>
